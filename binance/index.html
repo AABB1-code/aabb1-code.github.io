@@ -71,7 +71,7 @@ h1{font-size:clamp(36px,5vw,54px);letter-spacing:-.03em;margin:6px 0 20px;line-h
 .invite-div{flex:none;align-self:stretch;width:1px;background:linear-gradient(180deg,transparent,rgba(90,110,150,.22) 22%,rgba(90,110,150,.22) 78%,transparent)}
 .invite-lines{color:var(--t2);font-size:14px;text-align:left;line-height:1.5;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:7px}
 .invite-head{font-size:17px;font-weight:750;color:var(--tx);letter-spacing:-.01em}
-.invite-head b{font-family:"Archivo Code","Helvetica Neue",Helvetica,Arial,Roboto,"Segoe UI",sans-serif;font-size:19px;font-weight:850;letter-spacing:.06em;margin:0 6px;line-height:inherit;background:linear-gradient(180deg,rgba(250,232,168,.94) 0%,rgba(238,205,102,.92) 34%,rgba(206,158,38,.9) 68%,rgba(150,108,12,.88) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 5px rgba(240,185,11,.32)) drop-shadow(0 1px 6px rgba(185,126,4,.18))}
+.invite-head b{font-family:"Archivo Code","Helvetica Neue",Helvetica,Arial,Roboto,"Segoe UI",sans-serif;font-size:19px;font-weight:850;letter-spacing:.06em;margin:0 6px;line-height:inherit;background:linear-gradient(180deg,#e0a80a 0%,#c98f04 35%,#a87603 70%,#8a5f00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 2px rgba(146,96,0,.28))}
 .perk{display:flex;align-items:center;gap:9px;min-width:0}
 .perk-dot{flex:none;width:19px;height:19px;border-radius:50%;background:linear-gradient(180deg,#ffe873,var(--y));color:#7a5800;font-size:11.5px;font-weight:900;line-height:1;display:grid;place-items:center;box-shadow:inset 0 1px 0 #fff,0 2px 6px rgba(190,145,0,.35)}
 .perk .hl{font-family:Georgia,"Times New Roman","Songti SC","STSong","SimSun",serif;font-size:1.3em;font-weight:800;letter-spacing:.02em;line-height:1.25;white-space:nowrap;vertical-align:baseline;font-variant-numeric:lining-nums tabular-nums;-webkit-font-feature-settings:"lnum" 1,"tnum" 1,"onum" 0;font-feature-settings:"lnum" 1,"tnum" 1,"onum" 0;background:linear-gradient(180deg,#111 0%,#1a1607 55%,#8a6400 78%,#c1920a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -160,10 +160,11 @@ h1{font-size:clamp(36px,5vw,54px);letter-spacing:-.03em;margin:6px 0 20px;line-h
 /* 邀请条（贵气面板内）：白玻璃 + 金边 */
 .royal .invite{background:rgba(255,255,255,.55);border:1px solid rgba(185,126,4,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 14px rgba(60,80,130,.06)}
 .royal .invite-head{color:var(--tx)}
-.royal .invite-head b{background:linear-gradient(180deg,rgba(250,232,168,.94) 0%,rgba(238,205,102,.92) 34%,rgba(206,158,38,.9) 68%,rgba(150,108,12,.88) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 5px rgba(240,185,11,.32)) drop-shadow(0 1px 6px rgba(185,126,4,.18))}
+.royal .invite-head b{background:linear-gradient(180deg,#e0a80a 0%,#c98f04 35%,#a87603 70%,#8a5f00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 2px rgba(146,96,0,.28))}
 .royal .invite-lines{color:var(--t2)}
 .royal .invite-div{background:linear-gradient(180deg,transparent,rgba(185,126,4,.35) 22%,rgba(185,126,4,.35) 78%,transparent)}
 .royal .lab{color:#9a7200}
+.royal #labLinks{font-size:16px;font-weight:800}
 .royal .btn.g{background:rgba(255,255,255,.75);color:var(--tx);box-shadow:inset 0 0 0 1px rgba(185,126,4,.5),inset 0 1px 0 rgba(255,255,255,.9),0 4px 14px rgba(60,80,130,.08)}
 .royal .btn.g:hover{background:#fff}
 .royal .invite .btn{background:linear-gradient(180deg,#ffe873,var(--y));color:#181a20;box-shadow:0 10px 24px -6px rgba(190,145,0,.55),inset 0 1.5px 0 rgba(255,255,255,.7)}
@@ -303,7 +304,7 @@ header .brand #brand{background:linear-gradient(180deg,#ffd94d 0%,#f5c518 38%,#f
       </div>
       <div class="links-wrap">
         <div class="links-main">
-          <div class="lab" id="labLinks">官方链接</div>
+          <div class="lab" id="labLinks">官方注册链接</div>
           <div class="row"><a class="btn" data-l="register" href="#">国内链接</a><a class="btn g" data-l="alt" href="#">国际链接</a></div>
           <div class="lab" id="labDl">安装下载</div>
           <div class="row"><a class="btn g" data-l="android" href="#">安卓下载</a><a class="btn g" data-l="ios" href="#">iOS 下载</a></div>
@@ -379,7 +380,7 @@ const I18N={
  safuTitle:CONFIG.safu.title,safuText:CONFIG.safu.text,safuLabels:CONFIG.safu.stats.map(s=>s[1]),walletLabel:"SAFU 钱包：",
  invitePre:"使用邀请码",invitePost:"注册",copy:"复制",copied:"已复制邀请码：",soon:"该页面即将上线",noLink:"该链接还没有配置",noCode:"邀请码还没有配置",
  perk1:'1、享有 <b class="hl">永久<span class="ln">20%</span></b> 手续费优惠和返佣<span class="laurel-pair">'+LR_L+'全所最高'+LR_R+'</span>',perk2:'2、新用户交易就可享有奖励，最高单次奖励可达 <b class="hl"><span class="ln">19,800</span> USD</b>',
- labLinks:"官方链接",labDl:"安装下载",linkReg:"国内链接",linkAlt:"国际链接",linkAndroid:"安卓下载",linkIos:"iOS 下载",
+ labLinks:"官方注册链接",labDl:"安装下载",linkReg:"国内链接",linkAlt:"国际链接",linkAndroid:"安卓下载",linkIos:"iOS 下载",
  rebindTitle:"换、补绑链接",rebindDesc:'已注册过币安账号的用户，点这里换、补绑专属邀请码：<b class="m">AABB<span class="ln">1</span></b>',rebindBtn:"去补绑",rebindSoon:"补绑链接稍后上线",
  hot:"热门币种",viewAll:"查看全部",down:"暂时拉不到行情源，正在每 5 秒自动重试。",retry:"重试",
  drawerSub:"站内导航",drawerSite:"站点",drawerMore:"更多",burger:"打开导航",
@@ -394,7 +395,7 @@ const I18N={
  safuTitle:"資金受 SAFU 保護",safuText:"用戶資產安全基金（SAFU）於 2018 年成立，用於在罕見的緊急情況下保護用戶資金。",safuLabels:["SAFU 規模（截至 2026 年 6 月）","受護用戶","保護資金"],walletLabel:"SAFU 錢包：",
  invitePre:"使用邀請碼",invitePost:"註冊",copy:"複製",copied:"已複製邀請碼：",soon:"該頁面即將上線",noLink:"該連結還沒有配置",noCode:"邀請碼還沒有配置",
  perk1:'1、享有 <b class="hl">永久<span class="ln">20%</span></b> 手續費優惠和返傭<span class="laurel-pair">'+LR_L+'全所最高'+LR_R+'</span>',perk2:'2、新用戶交易就可享有獎勵，最高單次獎勵可達 <b class="hl"><span class="ln">19,800</span> USD</b>',
- labLinks:"官方連結",labDl:"安裝下載",linkReg:"國內連結",linkAlt:"國際連結",linkAndroid:"安卓下載",linkIos:"iOS 下載",
+ labLinks:"官方註冊連結",labDl:"安裝下載",linkReg:"國內連結",linkAlt:"國際連結",linkAndroid:"安卓下載",linkIos:"iOS 下載",
  rebindTitle:"換、補綁連結",rebindDesc:'已註冊過幣安帳號的用戶，點這裡換、補綁專屬邀請碼：<b class="m">AABB<span class="ln">1</span></b>',rebindBtn:"去補綁",rebindSoon:"補綁連結稍後上線",
  hot:"熱門幣種",viewAll:"查看全部",down:"暫時拉不到行情源，正在每 5 秒自動重試。",retry:"重試",
  drawerSub:"站內導航",drawerSite:"站點",drawerMore:"更多",burger:"打開導航",
@@ -409,7 +410,7 @@ const I18N={
  safuTitle:"Funds Protected by SAFU",safuText:"The Secure Asset Fund for Users (SAFU) was established in 2018 to protect user funds in rare emergency situations.",safuLabels:["SAFU size (as of June 2026)","Protected users","Funds protected"],walletLabel:"SAFU Wallet: ",
  invitePre:"Register with invite code ",invitePost:"",copy:"Copy",copied:"Invite code copied: ",soon:"This page is coming soon",noLink:"This link has not been configured yet",noCode:"The invite code has not been configured yet",
  perk1:'1. Enjoy a <b class="hl">permanent <span class="ln">20%</span></b> fee discount and rebates<span class="laurel-pair">'+LR_L+'the highest across all exchanges'+LR_R+'</span>',perk2:'2. New users can earn rewards on every trade, up to <b class="hl"><span class="ln">19,800</span> USD</b> per reward',
- labLinks:"Official Links",labDl:"Get the App",linkReg:"Domestic Link",linkAlt:"International Link",linkAndroid:"Android Download",linkIos:"iOS Download",
+ labLinks:"Official Registration Links",labDl:"Get the App",linkReg:"Domestic Link",linkAlt:"International Link",linkAndroid:"Android Download",linkIos:"iOS Download",
  rebindTitle:"Change / Rebind Link",rebindDesc:'Already have a Binance account? Change or rebind your exclusive invite code here: <b class="m">AABB<span class="ln">1</span></b>',rebindBtn:"Rebind Now",rebindSoon:"Rebind link coming soon",
  hot:"Popular Coins",viewAll:"View All",down:"Price sources are unreachable for now. Retrying automatically every 5 seconds.",retry:"Retry",
  drawerSub:"Site Navigation",drawerSite:"Site",drawerMore:"More",burger:"Open navigation",
