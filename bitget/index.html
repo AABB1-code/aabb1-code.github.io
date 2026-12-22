@@ -10,8 +10,8 @@
 <style>
 :root{--tx:#12242c;--t2:rgba(38,54,62,.64);--t3:rgba(38,54,62,.42);--ink:#0a2e3f;--ink2:#0e3a4f;--gold:#12b5cb;--gold-d:#0a8ea3;--gold-l:#7fe9f5;--up:#1b9a43;--dn:#d92a1f;--ac:#007aff;color-scheme:light}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{color:var(--tx);font-family:-apple-system,"SF Pro Display","SF Pro Text","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.68;letter-spacing:.012em;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:#eef2f9}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{color:var(--tx);font-family:-apple-system,"SF Pro Display","SF Pro Text","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.68;letter-spacing:.012em;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;background:#eef2f9}
 a{color:inherit;text-decoration:none}
 .m{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
 .up{color:var(--up)}.dn{color:var(--dn)}
@@ -71,10 +71,11 @@ h1{font-size:clamp(36px,5vw,54px);letter-spacing:-.02em;margin:6px 0 20px;line-h
 .invite-div{flex:none;align-self:stretch;width:1px;background:linear-gradient(180deg,transparent,rgba(90,110,150,.22) 22%,rgba(90,110,150,.22) 78%,transparent)}
 .invite-lines{color:var(--t2);font-size:14px;text-align:left;line-height:1.5;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:7px}
 .invite-head{font-size:17px;font-weight:700;color:var(--tx);letter-spacing:0}
-.invite-head b{font-family:Georgia,"Times New Roman","Songti SC","STSong","SimSun",serif;font-size:1.18em;font-weight:700;letter-spacing:.03em;margin:0 .3em;line-height:1.3;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1;background:linear-gradient(115deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.06) 34%,rgba(255,255,255,0) 52%),linear-gradient(180deg,rgba(10,34,44,.94) 0%,rgba(14,50,64,.94) 52%,rgba(8,96,112,.94) 84%,rgba(10,158,184,.94) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* 邀请码/高亮数字禁用 Georgia：其老式数字在 iOS 上高低不齐（1、0 半高，3、5 下沉）且 lnum 不生效；改用与大数字相同的无衬线，等高对齐 */
+.invite-head b{font-family:-apple-system,"SF Pro Display","SF Pro Text","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;font-size:1.18em;font-weight:800;vertical-align:baseline;letter-spacing:.03em;margin:0 .3em;line-height:1.3;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1;background:linear-gradient(115deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.06) 34%,rgba(255,255,255,0) 52%),linear-gradient(180deg,rgba(10,34,44,.94) 0%,rgba(14,50,64,.94) 52%,rgba(8,96,112,.94) 84%,rgba(10,158,184,.94) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .perk{display:flex;align-items:center;gap:9px;min-width:0}
 .perk-dot{flex:none;width:19px;height:19px;border-radius:50%;background:linear-gradient(180deg,rgba(14,58,79,.95),rgba(7,35,48,.97));color:#eafcff;font-size:11.5px;font-weight:900;line-height:1;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 0 0 1px rgba(18,181,203,.5),0 2px 6px rgba(10,40,55,.28)}
-.perk .hl{font-family:Georgia,"Times New Roman","Songti SC","STSong","SimSun",serif;font-size:1.3em;font-weight:700;letter-spacing:.03em;line-height:1.3;white-space:nowrap;vertical-align:baseline;margin:0 .3em;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1;background:linear-gradient(180deg,#0b3d55 0%,#0a6d80 38%,#0a9eb8 72%,#1cc8de 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.perk .hl{font-family:-apple-system,"SF Pro Display","SF Pro Text","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;font-size:1.3em;font-weight:800;letter-spacing:.03em;line-height:1.3;white-space:nowrap;vertical-align:baseline;margin:0 .3em;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1;background:linear-gradient(180deg,#0b3d55 0%,#0a6d80 38%,#0a9eb8 72%,#1cc8de 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .perk-laurel{width:11px;height:22px;display:inline-block;vertical-align:-5px;margin:0 2px;flex:none}
 .perk-laurel.flip{transform:scaleX(-1)}
 /* 第1行小徽章：紧贴第1行文案末尾（“优惠”旁），只留小间隙，不推到行尾，高度约一行字，液态玻璃质感 */
@@ -84,7 +85,7 @@ h1{font-size:clamp(36px,5vw,54px);letter-spacing:-.02em;margin:6px 0 20px;line-h
   .invite-left{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
   .invite-div{width:auto;height:1px;align-self:auto;background:linear-gradient(90deg,transparent,rgba(90,110,150,.22) 22%,rgba(90,110,150,.22) 78%,transparent)}
   .invite-lines{font-size:13px;line-height:1.55;gap:8px;width:100%}
-  .invite-head{font-size:15.5px}
+  .invite-head{font-size:15.5px;min-width:0}
   .invite-head b{font-size:1.18em}
   .perk{align-items:flex-start;gap:8px;line-height:1.55}
   .perk-dot{flex:0 0 18px;width:18px;height:18px;font-size:10.5px;margin-top:1px}
@@ -173,9 +174,18 @@ html[lang="en"] .rank-badge{font-size:13.5px;letter-spacing:.06em}
 .royal .invite .btn:hover{background:linear-gradient(180deg,rgba(14,58,79,.94),rgba(6,32,46,.96));filter:brightness(1.16)}
 @media(max-width:560px){
   .royal{padding:26px 20px}
-  .rstats{flex-direction:column;align-items:flex-start;gap:22px}
-  .rno1s{gap:20px}
-  .laurel{width:24px;height:48px}
+  .rstats{flex-direction:column;align-items:stretch;gap:20px;width:100%}
+  .rbig{gap:4px 12px;min-width:0}
+  .rbig b{font-size:clamp(34px,10.5vw,46px)}
+  .rbig span{font-size:clamp(15px,4vw,17px)}
+  .rno1s{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+  .rno1{justify-content:center;gap:2px;min-width:0}
+  .rno1-mid{min-width:0}
+  .rno1-mid b{font-size:clamp(25px,7.2vw,33px);white-space:nowrap}
+  .rno1-mid span{font-size:clamp(11px,3.1vw,12.5px);letter-spacing:.06em;white-space:nowrap}
+  html[lang="en"] .rno1-mid span{white-space:normal;font-size:11px;line-height:1.35}
+  html[lang="en"] .rbig span{font-size:15px}
+  .laurel{width:18px;height:38px}
   .royal .invite-div{background:linear-gradient(90deg,transparent,rgba(14,140,160,.55) 22%,rgba(14,140,160,.55) 78%,transparent)}
 }
 /* 官方链接区布局：左侧链接/下载，右侧独立换补绑卡片 */
@@ -243,7 +253,7 @@ html[lang="en"] .safu h2{font-size:23px}
 .wt-ball:active{transform:scale(.96)}
 .wt-ball svg{position:relative;z-index:1;display:block;filter:drop-shadow(0 1px 2px rgba(4,26,38,.45))}
 @keyframes wtBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}
-@media(max-width:560px){.wt-wrap{right:14px;bottom:max(16px,env(safe-area-inset-bottom,0px))}.wt-hint{font-size:11px;padding:7px 11px}}
+@media(max-width:560px){.wt-wrap{right:14px;bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));flex-direction:column;align-items:flex-end;gap:8px}.wt-hint{font-size:11px;padding:7px 11px}}
 /* 钱包教程弹窗 */
 .wt-modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(16,34,48,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .wt-modal.open{display:flex}
